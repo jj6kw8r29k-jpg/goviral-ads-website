@@ -42,7 +42,7 @@ for f in pages:
             fails.append(f"JSON-LD INVALID: {f} block {i}: {e}")
 
 # 4. Platform-locked proof: LP pages may only show their own platform's case studies
-locks = {"google": ["google-ads.html", "google-ads-confirmed.html", "google-ads-audit-ecom.html", "google-ads-audit-leadgen.html", "google-ads-partner.html", "google-ads-peptide.html"],
+locks = {"google": ["google-ads.html", "google-ads-confirmed.html", "google-ads-audit-ecom.html", "google-ads-audit-leadgen.html", "google-ads-partner.html", "google-ads-peptide.html", "google-ads-cbd.html", "google-ads-supplements.html", "google-ads-hormone-clinics.html", "google-ads-telehealth.html"],
          "meta": ["meta-ads.html", "meta-ads-confirmed.html"],
          "seo": ["seo-autopilot.html", "seo-autopilot-confirmed.html"]}
 for platform, files in locks.items():
@@ -60,6 +60,10 @@ assigned = {"google-ads.html": "buildbraand/google-ad-audit",
             "google-ads-audit-leadgen.html": "buildbraand/google-ad-audit",
             "google-ads-partner.html": "buildbraand/goviral-ads-strategy-meet",
             "google-ads-peptide.html": "buildbraand/goviral-ads-strategy-meet",
+            "google-ads-cbd.html": "buildbraand/goviral-ads-strategy-meet",
+            "google-ads-supplements.html": "buildbraand/goviral-ads-strategy-meet",
+            "google-ads-hormone-clinics.html": "buildbraand/goviral-ads-strategy-meet",
+            "google-ads-telehealth.html": "buildbraand/goviral-ads-strategy-meet",
             "launch-your-peptide-business.html": "buildbraand/we-re-selecting-just-10-peptide-brands-to-launc-clone",
             "meta-ads.html": "buildbraand/ads-strategy-call",
             "seo-autopilot.html": "buildbraand/goviral-ads-strategy-meet-clone"}
@@ -80,7 +84,7 @@ for f in pages:
             warns.append(f"CALENDLY: {f} uses non-default link(s) {sorted(bad)}")
 
 # 6. Squeeze pages: no navigation, no lead forms
-for f in ["google-ads.html", "google-ads-audit-ecom.html", "google-ads-audit-leadgen.html", "google-ads-partner.html", "google-ads-peptide.html", "meta-ads.html", "seo-autopilot.html", "launch-your-peptide-business.html"]:
+for f in ["google-ads.html", "google-ads-audit-ecom.html", "google-ads-audit-leadgen.html", "google-ads-partner.html", "google-ads-peptide.html", "google-ads-cbd.html", "google-ads-supplements.html", "google-ads-hormone-clinics.html", "google-ads-telehealth.html", "meta-ads.html", "seo-autopilot.html", "launch-your-peptide-business.html"]:
     s = open(f, encoding="utf-8").read()
     if re.search(r'<nav[\s>]', s):
         fails.append(f"SQUEEZE PURITY: {f} contains a <nav> element")
